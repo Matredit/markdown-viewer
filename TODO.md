@@ -1,3 +1,12 @@
+- we need a strip like vscode minimap that allows us to see how the entire long file looks like. because without it it's hard to orient in long notes. also, ctrl+f on page doesn't show default yellow marks on slider like it does on average pages. current slider looks great, but that's an L. Or if vscode minimap is too good we should just show different headings
+- TOTAL FAILURE CVE 10.0: note "LiveKit cheatsheet 06-recipes" doesn't have `Recipe 7` in rendered view, though it is in raw text. how is it even possible?
+- search: I want to search "cheatsheet device selection" and I want it to search everything at once: title, description, content. in this example "cheatsheet" is in the title, and "device selection" is in content. currently it doesn't show me the note I need. For some reason it shows me note with only "device selection" in description and content. and that's the only note it finds, if i remove "cheatsheet" from query it will find much more notes with "device selection", including my cheatsheet note.
+- it fails to render numbered lists occasionally, see `hueta markdown viewer fail` in notes. there's also another example somewhere.
+- show when what I have is in LocalStorage. we'll have to poll the localStorage for that cause how we can know that other tab has opened. NO! no polling, we just check it when tab gets focused (user comes back and that's when it changes)
+- make every keybind use Alt, never Ctrl. Ctrl is confusing in browser, I misclick Ctrl+N every time instead of Alt+N
+- I can rename only in notes modal, what if I could open rename modal just by pressing F2 anytime
+- I need to separate my prompts from answers. currently i do 3 --- but it would be better if we would create some sort of ui thing that would render as message box so that it's clear me. I'd like to add it in current cursor position on a bind. MD allows us to paste html directly, i guess that's how it can be done.
+- add Export current note to md file. Maybe that should be part of "open .md files from disk"
 - hyprland and my mouse. SOMETIMES it highlights whatever invisible cursor is on. I can't reproduce it consistently.
 - UI consistency: 
   - image Click-to-Zoom has "Diagram View" label. we shouldn't make that conditional, we should just make it generic or remove completely.
@@ -20,4 +29,4 @@
   We should be able to save indivitual markdown files and list and search them nicely by name, timestamp, contents.
   And save AI conversation mode to append message after message with clear separator and also save them.
 
-- open .md files from disk like normal app. i hope we don't need tauri or electron here
+- open .md files from disk like normal app. i hope we don't need tauri or electron here. how could it be done? can we use .desktop file and open with webapp?
