@@ -72,22 +72,33 @@ npm start
   // Soft line breaks state (persisted in localStorage, defaults to true)
   let simpleLineBreaksEnabled = localStorage.getItem('markdown_viewer_breaks') !== 'false';
 
-  // Initialize Showdown Converter
-  let converter = null;
-  if (typeof window.showdown !== 'undefined') {
-    converter = new window.showdown.Converter({
-      tables: true,
-      tasklists: true,
-      strikethrough: true,
-      ghCodeBlocks: true,
-      simplifiedAutoLink: true,
-      openLinksInNewWindow: true,
-      emoji: true,
-      simpleLineBreaks: simpleLineBreaksEnabled,
-      ghCompatibleHeaderId: true,
-      parseImgDimensions: true,
-      smoothLiveStreaming: true
+  // Initialize Marked Parser & GFM Extensions
+  let markedReady = false;
+  if (typeof window.marked !== 'undefined') {
+    window.marked.use({
+      gfm: true,
+      breaks: simpleLineBreaksEnabled,
+      renderer: {
+        heading({ tokens, depth }) {
+          const text = this.parser.parseInline(tokens);
+          const slug = text.toLowerCase()
+            .replace(/<[^>]*>/g, '')
+            .replace(/[^\w\s-]/g, '')
+            .trim()
+            .replace(/\s+/g, '-');
+          return `<h${depth} id="${slug}">${text}</h${depth}>\n`;
+        },
+        link({ href, title, text }) {
+          const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+          return `<a href="${href}"${titleAttr} target="_blank" rel="noopener noreferrer">${text}</a>`;
+        },
+        listitem(item) {
+          const cls = item.task ? ' class="task-list-item"' : '';
+          return `<li${cls}>${this.parser.parse(item.tokens)}</li>\n`;
+        }
+      }
     });
+    markedReady = true;
   }
 
   // =========================================================================
@@ -497,7 +508,7 @@ npm start
   }
 
   async function handleCopyHtml() {
-    if (!converter) return;
+    if (typeof window.marked === 'undefined') return;
     const html = convertMarkdownToHtml(elements.textarea.value);
     try {
       await navigator.clipboard.writeText(html);
@@ -705,7 +716,7 @@ npm start
 
   // Helper to convert markdown to HTML with LaTeX math protection & KaTeX rendering
   function convertMarkdownToHtml(markdown) {
-    if (!converter) return '';
+    if (typeof window.marked === 'undefined') return '';
     if (!markdown || !markdown.trim()) return '';
 
     let textToParse = markdown;
@@ -715,7 +726,7 @@ npm start
     textToParse = textToParse.replace(/\$\$([\s\S]*?)\$\$/g, (match, formula) => {
       const idx = mathItems.length;
       mathItems.push({ formula: formula.trim(), display: true });
-      return `<div data-katex-block="${idx}"></div>`;
+      return `\n\n<div data-katex-block="${idx}"></div>\n\n`;
     });
 
     // 2. Protect inline math $...$
@@ -725,7 +736,7 @@ npm start
       return `${prefix}<span data-katex-inline="${idx}"></span>`;
     });
 
-    let html = converter.makeHtml(textToParse);
+    let html = window.marked.parse(textToParse);
 
     // 3. Render math with KaTeX if available
     if (typeof window.katex !== 'undefined') {
@@ -822,10 +833,10 @@ npm start
     }
   }
 
-  // Render Markdown using Showdown + KaTeX + Prism + Mermaid
+  // Render Markdown using Marked + KaTeX + Prism + Mermaid
   async function renderMarkdown(markdown) {
-    if (!converter) {
-      elements.preview.innerHTML = '<p style="color:#ef4444;">Showdown library not loaded.</p>';
+    if (typeof window.marked === 'undefined') {
+      elements.preview.innerHTML = '<p style="color:#ef4444;">Marked library not loaded.</p>';
       return;
     }
 
@@ -1466,8 +1477,8 @@ npm start
   function toggleSimpleLineBreaks() {
     simpleLineBreaksEnabled = !simpleLineBreaksEnabled;
     localStorage.setItem('markdown_viewer_breaks', simpleLineBreaksEnabled);
-    if (converter) {
-      converter.setOption('simpleLineBreaks', simpleLineBreaksEnabled);
+    if (typeof window.marked !== 'undefined') {
+      window.marked.setOptions({ breaks: simpleLineBreaksEnabled });
     }
     updateBreaksButtonUI();
     showToast(simpleLineBreaksEnabled ? 'Line breaks: Soft (Alt+B)' : 'Line breaks: Strict (Alt+B)');

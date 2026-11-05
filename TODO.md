@@ -16,7 +16,7 @@
 
 - spec? tests? or just give agents way to compare with original
 - rewrite in vite+ts
-- swap showdown for something else
+- [x] swap showdown for marked (v18.1.3 - CommonMark & GFM compliant)
   opencode -s ses_e8549fffbffe5Mm7QBVyarIXO1
 
 

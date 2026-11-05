@@ -1,4 +1,4 @@
-# Markdown Viewer (Showdown)
+# Markdown Viewer (Marked)
 > Simple, keyboard-driven Markdown and Mermaid diagram viewer with persistent note management and adaptive system theme for AI agent outputs.
 
 ## Features
@@ -10,7 +10,7 @@
 - **Adaptive Mermaid & Syntax Highlighting**: Re-initializes and re-renders Mermaid diagrams and Prism syntax highlighting tokens to match light or dark mode dynamically on OS theme changes.
 
 ### Markdown & Diagram Rendering
-- **Showdown Engine**: GitHub Flavored Markdown (tables, task lists, strikethrough, autolinks, code blocks).
+- **Marked Engine**: High-performance, 100% CommonMark & GitHub Flavored Markdown compliant (nested lists of any indentation, tables, task lists, strikethrough, autolinks, fenced code blocks with metadata).
 - **Soft Line Breaks Toggle (`Breaks`)**: Defaults to soft line breaks (`<br>` on single newlines) to naturally format AI agent lists and logs, with a one-click toggle button to switch back to strict CommonMark mode.
 - **LaTeX Math Formulas (KaTeX)**: Full math rendering for both display blocks (`$$...$$`) and inline expressions (`$...$`) without markdown syntax interference.
 - **Enhanced Code Blocks**: Each snippet features a language badge (`TSX`, `RUST`, `PYTHON`, `SQL`, etc.), a 1-click **Copy** button with confirmation feedback, and a **Wrap** button to eliminate horizontal scrolling.
