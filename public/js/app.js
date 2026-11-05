@@ -720,20 +720,40 @@ npm start
     if (!markdown || !markdown.trim()) return '';
 
     let textToParse = markdown;
+    const codeBlocks = [];
     const mathItems = [];
 
-    // 1. Protect block math $$...$$
+    // 1. Protect fenced code blocks (```...``` and ~~~...~~~) from math regex scanning
+    textToParse = textToParse.replace(/(^|\n)( {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?\n\s*\3 *(?:\n|$))/g, (match, prefix, block) => {
+      const idx = codeBlocks.length;
+      codeBlocks.push(block);
+      return `${prefix}§§CODEBLOCK_${idx}§§\n`;
+    });
+
+    // 2. Protect inline code spans (`...`) from math regex scanning
+    textToParse = textToParse.replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, (match) => {
+      const idx = codeBlocks.length;
+      codeBlocks.push(match);
+      return `§§CODEBLOCK_${idx}§§`;
+    });
+
+    // 3. Protect block math $$...$$
     textToParse = textToParse.replace(/\$\$([\s\S]*?)\$\$/g, (match, formula) => {
       const idx = mathItems.length;
       mathItems.push({ formula: formula.trim(), display: true });
       return `\n\n<div data-katex-block="${idx}"></div>\n\n`;
     });
 
-    // 2. Protect inline math $...$
-    textToParse = textToParse.replace(/(^|[^\\])\$([^\s$](?:[^$]*?[^\s$])?)\$/g, (match, prefix, formula) => {
+    // 4. Protect inline math $...$ (strictly single-line, no \n, no inner $, no currency digits)
+    textToParse = textToParse.replace(/(^|[^\\])\$([^\s$\d\n](?:[^$\n]*?[^\s$\n])?)\$/g, (match, prefix, formula) => {
       const idx = mathItems.length;
       mathItems.push({ formula: formula.trim(), display: false });
       return `${prefix}<span data-katex-inline="${idx}"></span>`;
+    });
+
+    // 5. Restore code blocks & inline code spans before Marked parses the markdown
+    textToParse = textToParse.replace(/§§CODEBLOCK_(\d+)§§/g, (match, idx) => {
+      return codeBlocks[Number(idx)];
     });
 
     let html = window.marked.parse(textToParse);

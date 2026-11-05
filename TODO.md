@@ -1,9 +1,9 @@
 - feat: add option to enable versioning of a note (like in google docs)
 - bug: when closed, then opened, it opens some random note with wrong content: here I have toprompt text in roadmap note
 - we need a strip like vscode minimap that allows us to see how the entire long file looks like. because without it it's hard to orient in long notes. also, ctrl+f on page doesn't show default yellow marks on slider like it does on average pages. current slider looks great, but that's an L. Or if vscode minimap is too good we should just show different headings
-- TOTAL FAILURE CVE 10.0: note "LiveKit cheatsheet 06-recipes" doesn't have `Recipe 7` in rendered view, though it is in raw text. how is it even possible?
+- [x] TOTAL FAILURE CVE 10.0: note "LiveKit cheatsheet 06-recipes" doesn't have `Recipe 7` in rendered view (fixed: math regex was swallowing code blocks with template literals)
 - search: I want to search "cheatsheet device selection" and I want it to search everything at once: title, description, content. in this example "cheatsheet" is in the title, and "device selection" is in content. currently it doesn't show me the note I need. For some reason it shows me note with only "device selection" in description and content. and that's the only note it finds, if i remove "cheatsheet" from query it will find much more notes with "device selection", including my cheatsheet note.
-- it fails to render numbered lists occasionally, see `hueta markdown viewer fail` in notes. there's also another example somewhere.
+- [x] it fails to render numbered lists occasionally (fixed: migrated from Showdown to Marked)
 - show when what I have is in LocalStorage. we'll have to poll the localStorage for that cause how we can know that other tab has opened. NO! no polling, we just check it when tab gets focused (user comes back and that's when it changes)
 - make every keybind use Alt, never Ctrl. Ctrl is confusing in browser, I misclick Ctrl+N every time instead of Alt+N
 - I can rename only in notes modal, what if I could open rename modal just by pressing F2 anytime
