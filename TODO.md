@@ -1,3 +1,6 @@
+- exported as .md from google docx renders wrongly formula "$conversations\_1={\sigma }_{id\ %\ 2\ =\ 0}(conversations)$". check the "Distributed DBs Lab3" note.
+- zoom (ctrl + +) that won't change the zoom of another tab with same webapp.
+- bug (or it'll be like this forever): my `___ agy claude feature roadmap: VoIP Feature Analysis & Implementation Plan` note sync in split view dies after `#### 1.4.3 How to Wire Noise Suppressors into LiveKit`
 - feat: add option to enable versioning of a note (like in google docs)
 - bug: when closed, then opened, it opens some random note with wrong content: here I have toprompt text in roadmap note
 - we need a strip like vscode minimap that allows us to see how the entire long file looks like. because without it it's hard to orient in long notes. also, ctrl+f on page doesn't show default yellow marks on slider like it does on average pages. current slider looks great, but that's an L. Or if vscode minimap is too good we should just show different headings
